@@ -2,6 +2,11 @@ import { chromium, devices } from 'playwright';
 import { rmSync, mkdirSync } from 'fs';
 
 const BASE = 'https://guide.chatgptkrguide.com';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD) {
+  console.error('Set ADMIN_PASSWORD in the environment before running this script.');
+  process.exit(1);
+}
 const OUT = '/Users/mhy/Desktop/Work/quiz-page/screenshots/e2e-final';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -167,7 +172,7 @@ async function testAdmin() {
     log(await page.isVisible('input[type="password"]'), '로그인 화면');
 
     // 로그인
-    await page.fill('input[type="password"]', 'yeojoonsoo02@');
+    await page.fill('input[type="password"]', ADMIN_PASSWORD);
     await page.click('button:has-text("로그인")');
     await page.waitForTimeout(1500);
     log(await page.isVisible('text=퀴즈 관리'), '대시보드 로드');
